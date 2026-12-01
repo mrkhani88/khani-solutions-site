@@ -16,6 +16,7 @@ import battery_coolant_balancing_valve
 import cda_design
 import ev_battery_cooling
 import ground_water_diffuser
+import starlink_v2_mini_thermal
 from rocket_study import gallery_card as rocket_card, study_body as rocket_body
 from new_glenn_study import TITLE as NEW_GLENN_TITLE, gallery_card as new_glenn_card, study_body as new_glenn_body, overview_feature as new_glenn_overview
 from tank_slosh_study import TITLE as TANK_SLOSH_TITLE, gallery_card as tank_slosh_card, study_body as tank_slosh_body
@@ -197,6 +198,9 @@ page(battery_coolant_balancing_valve.URL.rsplit('/', 1)[1], battery_coolant_bala
 page(ground_water_diffuser.URL.rsplit('/', 1)[1], ground_water_diffuser.TITLE,
      ground_water_diffuser.DESCRIPTION, ground_water_diffuser.study_body(intro),
      poster=ground_water_diffuser.POSTER)
+page(starlink_v2_mini_thermal.URL.rsplit('/', 1)[1], starlink_v2_mini_thermal.TITLE,
+     starlink_v2_mini_thermal.DESCRIPTION, starlink_v2_mini_thermal.study_body(intro),
+     poster=starlink_v2_mini_thermal.POSTER)
 page('rocket-cad-cfd.html','Public-data rocket CAD and connected CFD','Independent Blender rocket CAD and verified component-tour film, with a technical plan for aerodynamic CFD, tank pressurization, diffuser flow and system coupling.',rocket_body(intro))
 page('lunar-tank-cfd.html','Propellant in motion: lunar tank CFD','Independent Khani Solutions LOX study: 35 coarse 2D OpenFOAM mission windows in transparent 3D CAD, separate 0D ullage pressure, settling and restart results, assumptions and public references.',lunar_body(intro))
 simcards = lunar_card() + simcards
@@ -205,6 +209,7 @@ simcards = tank_slosh_card() + simcards
 simcards = cda_design.gallery_card() + ev_battery_cooling.gallery_card() + simcards
 simcards = battery_coolant_balancing_valve.gallery_card() + simcards
 simcards = ground_water_diffuser.gallery_card() + simcards
+simcards = starlink_v2_mini_thermal.gallery_card() + simcards
 simcards += rocket_card()
 simcards += ''.join(public_card(sim, link) for sim in sims)
 page('vast-haven-thermal.html','Haven-1 thermal engineering','Independent Haven-1 CAD assembly, orbital thermal system, local thermal and structural analysis, internal-flow CFD and interview evidence.',vast_body())
