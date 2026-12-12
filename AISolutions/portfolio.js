@@ -105,7 +105,7 @@ function initializeProjectMedia(container) {
     if (media !== card.firstElementChild) card.prepend(media);
   });
 
-  container.querySelectorAll('video[controls][playsinline]').forEach(video => {
+  container.querySelectorAll('video[controls][playsinline]:not([data-work-preview])').forEach(video => {
     if (preparedVideos.has(video)) return;
     preparedVideos.add(video);
     const player = document.createElement('div');
