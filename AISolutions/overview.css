@@ -59,6 +59,14 @@
   line-height: 1.45;
 }
 
+.overview-software-group + .overview-software-group {
+  margin-top: 18px;
+}
+
+.overview-software-group h3 {
+  margin-bottom: 8px;
+}
+
 .overview-software {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -101,13 +109,21 @@
 
 @media (min-width: 701px) {
   .overview-software {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .overview-software-six {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1060px) {
   .overview-software {
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .overview-software-six {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
